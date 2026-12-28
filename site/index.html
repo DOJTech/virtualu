@@ -96,6 +96,24 @@ footer{padding-bottom:96px}
 img,iframe{max-width:100%}h1,h2,h3,p,a{overflow-wrap:break-word}
 @media(max-width:380px){h1,.home h1{font-size:2.2rem}.word{font-size:.95rem}}
 @media(max-height:500px){.home .w{min-height:0}#chat{bottom:8px;top:8px;max-height:none;z-index:30}#chat strong+small{display:none}}
+.orbs{position:relative}.orbs i{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 32% 28%,#fff3c4,#d9a93f 14%,#5a4114 42%,#050403 72%);box-shadow:0 10px 24px #000c,0 0 18px #c79d4d66;animation:glow 5s ease-in-out infinite}
+.orbs i:nth-of-type(1){width:13%;aspect-ratio:1;left:-3%;top:-6%}.orbs i:nth-of-type(2){width:9%;aspect-ratio:1;right:-2%;top:-4%;animation-delay:-1.7s}.orbs i:nth-of-type(3){width:8%;aspect-ratio:1;right:-2%;bottom:-5%;animation-delay:-3.4s}
+@media(prefers-reduced-motion:reduce){.orbs i{animation:none}}
+.orbs{isolation:isolate;overflow:hidden;background:#050403;border-radius:24px;padding:9% 8%}.orbs img{position:relative}.orbs i{z-index:-1;aspect-ratio:1}
+.orbs i:nth-of-type(1){width:36%;height:auto;left:-8%;top:-10%;right:auto;bottom:auto;animation-delay:-0.6s}
+.orbs i:nth-of-type(2){width:26%;height:auto;left:16%;top:-6%;right:auto;bottom:auto;animation-delay:-1.2s}
+.orbs i:nth-of-type(3){width:30%;height:auto;left:62%;top:-12%;right:auto;bottom:auto;animation-delay:-1.8s}
+.orbs i:nth-of-type(4){width:32%;height:auto;left:76%;top:8%;right:auto;bottom:auto;animation-delay:-2.4s}
+.orbs i:nth-of-type(5){width:34%;height:auto;left:-12%;top:52%;right:auto;bottom:auto;animation-delay:-3.0s}
+.orbs i:nth-of-type(6){width:30%;height:auto;left:10%;top:68%;right:auto;bottom:auto;animation-delay:-3.6s}
+.orbs i:nth-of-type(7){width:40%;height:auto;left:42%;top:66%;right:auto;bottom:auto;animation-delay:-4.2s}
+.orbs i:nth-of-type(8){width:34%;height:auto;left:74%;top:54%;right:auto;bottom:auto;animation-delay:-4.8s}
+section figure{max-width:1040px!important;width:calc(100% - 24px)!important}
+.orbs{padding:13% 12%}.orbs img{filter:brightness(.88) saturate(.7) contrast(.92)}
+@media(max-width:600px){.orbs{padding:18% 7%}}
+#cbtn{bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:40}
+#chat{bottom:calc(136px + env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 156px);z-index:40}
+@media(max-height:500px){#chat{top:8px;bottom:64px;max-height:none}#cbtn{z-index:30}}
 </style>
 </head>
 <body>
@@ -105,7 +123,6 @@ img,iframe{max-width:100%}h1,h2,h3,p,a{overflow-wrap:break-word}
 
 <div class="page" id="home">
 <div class="hero home"><div class="w"><div><h1>Your future is not out of reach. It’s within U.</h1><p>VIRTUAL-U is a digital skills and career-support academy for beginners, graduates and job seekers. Learn practical skills, build real projects and get help pursuing work.</p><a class="btn" href="#academy">Explore the Academy</a><a class="btn line" href="#admissions">Apply now</a></div><div class="u"><p>Learn. Earn. Work From Anywhere.</p></div></div></div>
-<section><figure style="max-width:720px;width:calc(100% - 40px);margin:auto;text-align:center"><img src="images/students.jpg" width="540" height="360" alt="Four young people studying together around a laptop" style="display:block;width:100%;height:auto;border-radius:16px;border:1px solid #c79d4d;box-shadow:0 30px 50px -25px #c79d4d80"><figcaption style="margin-top:16px;font-weight:600;color:var(--mute)">Learn together. Build practical skills for your future.</figcaption></figure></section>
 <section><div class="w"><img class="pic" data-img="home" src="images/home.jpg" alt=""></div></section>
 <section><div class="w two"><h2>We don’t stop at teaching.</h2><div>
 <div class="row"><h3>Practical learning</h3><p>Guided lessons, hands-on exercises and projects you can show.</p></div>
