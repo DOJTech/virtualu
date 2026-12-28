@@ -14,3 +14,4 @@ grant select on public.settings to service_role;
 create table public.chat_hits(id bigint generated always as identity primary key, ip text not null, at timestamptz not null default now());
 alter table public.chat_hits enable row level security;
 grant select, insert on public.chat_hits to service_role;
+insert into public.settings(key,value) values ('whatsapp','+2349048440878'),('instagram','virtualu.academy'),('email','virtual.uworld@gmail.com') on conflict (key) do update set value=excluded.value;

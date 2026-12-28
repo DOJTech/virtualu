@@ -6,7 +6,7 @@
 <h2>Pictures</h2><p>Choose a file and it goes live. Landscape pictures work best.</p><div id="pics"></div><h2>Published testimonials</h2><div id="tms"></div><h2>Latest applications and messages</h2><div id="subs"></div><p><button id="out">Sign out</button></p></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script>
 <script>
-const $=i=>document.getElementById(i),say=t=>$('msg').textContent=t,db=supabase.createClient(CFG.url,CFG.key);
+const $=i=>document.getElementById(i),say=t=>$('msg').textContent=t,db=window.CFG?supabase.createClient(CFG.url,CFG.key):(say('Not connected yet. Add the Netlify variables and redeploy.'),$('login').hidden=true,null);
 const put=rows=>db.from('settings').upsert(rows).then(({error})=>say(error?error.message:'Saved.'));
 async function show(){const{data:{session}}=await db.auth.getSession();$('login').hidden=!!session;$('panel').hidden=!session;if(!session)return;
 const{data:s}=await db.from('settings').select();for(const r of s||[])if($(r.key))$(r.key).value=r.value;

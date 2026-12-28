@@ -1,7 +1,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 const env = (k: string) => Deno.env.get(k) ?? "";
 const db = createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"));
-const cors = { "Access-Control-Allow-Origin": env("SITE_URL"), "Access-Control-Allow-Headers": "apikey, content-type" };
+const cors = { "Access-Control-Allow-Origin": env("SITE_URL").replace(/\/+$/, ""), "Access-Control-Allow-Headers": "apikey, content-type" };
 const out = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...cors, "Content-Type": "application/json" } });
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: cors });

@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>VIRTUAL-U | Digital Skills and Career Support Academy</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#050403">
 <link rel="icon" href="images/mark.svg">
 <meta name="claude:search" content="Website for VIRTUAL-U, an online digital skills and career-support academy. Visitors explore courses, read about admissions and career support, and try application, tutor and enquiry forms. Navy, gold and white design.">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
@@ -83,6 +85,8 @@ body{background:radial-gradient(ellipse at 0 35%,#0f7a4a26,transparent 55%),radi
 #chat{position:fixed;right:16px;bottom:calc(80px + env(safe-area-inset-bottom,0px));z-index:20;width:min(360px,100% - 32px);background:#100d08;border:1px solid #c79d4d;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}#chat[hidden]{display:none}
 #log{height:min(300px,40vh);overflow:auto}#log p{white-space:pre-wrap;background:#050403;border-radius:10px;padding:8px 12px;margin:6px 0;font-size:.95rem}#log p.me{background:#0f3a27}
 #cf{display:flex;gap:8px;padding:0;background:none;box-shadow:none}#cf .btn{margin:0}
+#mus{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;margin:0;padding:8px 14px;background:#100d08;color:#f6dc94}
+footer{padding-bottom:96px}
 </style>
 </head>
 <body>
@@ -143,9 +147,10 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const C=window.CFG||{},live=!!(C.url&&C.key);
 const fn=(n,b)=>fetch(C.url+'/functions/v1/'+n,{method:'POST',headers:{apikey:C.key,'Content-Type':'application/json'},body:JSON.stringify(b)});
 const api=(p,o={})=>fetch(C.url+'/rest/v1/'+p,{...o,headers:{apikey:C.key,'Content-Type':'application/json'}});
-function links(s){const n=(s.whatsapp||'').replace(/\D/g,''),i=(s.instagram||'').replace(/^.*instagram\.com\/|[@\/]/g,'');
+const DEF={whatsapp:'+2349048440878',instagram:'virtualu.academy',email:'virtual.uworld@gmail.com'};
+function links(s){s={whatsapp:s.whatsapp||DEF.whatsapp,instagram:s.instagram||DEF.instagram,email:s.email||DEF.email};const n=(s.whatsapp||'').replace(/\D/g,''),i=(s.instagram||'').replace(/^.*instagram\.com\/|[@\/]/g,'');
 const l=[['WhatsApp',n&&'https://wa.me/'+n],['Instagram',i&&'https://instagram.com/'+encodeURIComponent(i)],['Email',s.email&&'mailto:'+s.email]];
-$$('.links').forEach(b=>{b.replaceChildren();for(const[t,u]of l){const a=document.createElement(u?'a':'span');a.className='btn line';a.textContent=u?t:t+' (coming soon)';if(u){a.href=u;a.target='_blank';a.rel='noopener'}b.append(a)}})}
+$$('.links').forEach(b=>{b.replaceChildren();for(const[t,u]of l){const a=document.createElement(u?'a':'span');a.className='btn line';a.textContent=u?t:t+' (coming soon)';if(u){a.href=u;if(!u.startsWith('mailto:')){a.target='_blank';a.rel='noopener'}}b.append(a)}})}
 links({});
 if(live){$('#note').textContent='Student and tutor portals are not yet open.';api('settings?select=key,value').then(r=>r.ok?r.json():[]).then(rows=>{const s=Object.fromEntries(rows.map(r=>[r.key,r.value]));links(s);$$('[data-img]').forEach(im=>{const u=s['img_'+im.dataset.img];if(u)im.src=u})}).catch(()=>{})}
 $('#courses').innerHTML='<div class="course live"><h3>Graphic Design</h3><p>Visual communication, design principles and creative projects.</p><button class="btn" id="view">View course outline</button></div>'+[2,3,4,5,6].map(n=>`<div class="course"><h3>Programme ${n}</h3><p>To be announced. Title and curriculum are awaiting confirmation.</p></div>`).join('');
@@ -159,6 +164,7 @@ if(k==='testimonial')h=field('Full name')+field('Email (not shown)','email')+fie
 const q=k==='testimonial'?'Your experience':k==='application'?'Why do you want to join?':k==='enquiry'?'Your message':'How do you teach?';
 f.innerHTML=h+`<label class="full">${q}<textarea rows="4" required></textarea></label><div class="full"><button class="btn">Send ${k}</button></div><p class="done full" role="status"></p>`;
 f.onsubmit=async e=>{e.preventDefault();const out=f.querySelector('.done'),btn=f.querySelector('button');
+if(live&&C.turnstile&&!f.querySelector('[name=cf-turnstile-response]')?.value){guard(f);out.textContent='Please complete the security check, then press send again.';return}
 if(!live){out.textContent=`Preview only: your ${k} has not been sent or saved.`;return}
 const data={};f.querySelectorAll('label').forEach(l=>data[l.firstChild.textContent]=l.lastElementChild.value);btn.disabled=true;
 try{const r=await fn('submit',{kind:k,data,token:f.querySelector('[name=cf-turnstile-response]')?.value});if(f.wid!==undefined)turnstile.reset(f.wid);if(!r.ok)throw 0;f.reset();out.textContent='Thank you. We have received it.'}catch{out.textContent='It could not be sent. Please try again.'}btn.disabled=false}});
@@ -193,27 +199,43 @@ const run=(e,k,o)=>e.animate(k,{fill:'both',...o}).onfinish=()=>e.remove();
 for(let i=0;i<3;i++)run(make('ring',130,130),[{transform:'scale(.05)',opacity:1},{transform:`scale(${1-i*.2})`,opacity:0}],{duration:750,delay:i*110,easing:'ease-out'});
 for(let i=0;i<22;i++){const a=i/22*6.283+Math.random()*.3,r=35+Math.random()*65,s=4+Math.random()*8,dx=Math.cos(a)*r,dy=Math.sin(a)*r-25;
 run(make('drop',s,s*1.3),[{transform:'translate(0,0)',opacity:1},{transform:`translate(${dx}px,${dy}px)`,opacity:1,offset:.55},{transform:`translate(${dx*1.3}px,${dy+70}px) scale(.3)`,opacity:0}],{duration:650+Math.random()*300,easing:'ease-out'})}}
-document.addEventListener('click',e=>{const t=e.target.closest('nav a,.logo,#menu');if(!t)return;const r=t.getBoundingClientRect();splash(e.clientX||r.left+r.width/2,e.clientY||r.top+r.height/2)});
+document.addEventListener('click',e=>{const t=e.target.closest('a,button');if(!t)return;const r=t.getBoundingClientRect();splash(e.clientX||r.left+r.width/2,e.clientY||r.top+r.height/2)});
 </script>
 <button class="btn" id="cbtn" aria-expanded="false">Ask us</button><div id="chat" role="dialog" aria-label="Customer care" hidden><strong>VIRTUAL-U customer care</strong><small>Automated answers. Don’t share passwords or card details.</small><div id="log" aria-live="polite"></div><form id="cf"><input id="cq" aria-label="Your question" maxlength="500" required placeholder="Type your question"><button class="btn">Send</button></form></div>
 <script>
-const faq=[[/course|class|programme|study|design/i,'We offer six learning pathways. Graphic Design is the first; the other five are being confirmed. Proposed duration is 8 weeks.'],
-[/appl|admi|join|enrol|register/i,'Open the Admissions page and complete the form. We review it, then share the decision, dates and any fees.'],
-[/fee|price|cost|pay/i,'Fees are not confirmed yet. They will be shared before you commit.'],
-[/laptop|computer|internet|phone/i,'You need a laptop or desktop, reliable internet and time for scheduled sessions.'],
-[/career|job|cv|work/i,'Career support helps eligible students and external applicants with job applications. It does not guarantee a job or visa.'],
-[/tutor|teach/i,'Open the Become a tutor page and send your expression of interest.'],
-[/contact|whatsapp|email|instagram|human|person/i,'Please use the options on our Contact page.']];
-const answer=q=>(faq.find(f=>f[0].test(q))||[0,'I don’t have that answer. Please reach our team through the Contact page.'])[1];
+const faq=[[/^\s*(hi|hello|hey|good (morning|afternoon|evening))\b/i,'Hello and welcome! I’m happy to help. Ask me about courses, admissions, career support or teaching with us.'],
+[/thank/i,'You’re very welcome. We wish you every success!'],
+[/contact|whatsapp|email|instagram|human|person|phone number|call/i,'We’d love to hear from you. WhatsApp: +2349048440878. Email: virtual.uworld@gmail.com. Instagram: @virtualu.academy.'],
+[/course|class|programme|study|design/i,'Great choice to start learning! Graphic Design is our first pathway; five more are being confirmed. Proposed duration is 8 weeks.'],
+[/appl|admi|join|enrol|register/i,'Wonderful! Open the Admissions page and complete the form. We review it, then share the decision, dates and any fees.'],
+[/fee|price|cost|pay/i,'Fees are still being confirmed, and you will see them before you commit. Message us on WhatsApp: +2349048440878.'],
+[/laptop|computer|internet/i,'You’ll need a laptop or desktop, reliable internet and time for scheduled sessions.'],
+[/career|job|cv|work/i,'We’re glad to support your job search. Career support helps students and eligible applicants; it cannot guarantee a job or visa.'],
+[/tutor|teach/i,'We’d be glad to hear from you. Send your expression of interest on the Become a tutor page.']];
+const answer=q=>(faq.find(f=>f[0].test(q))||[0,'Good question! Our team can answer that on WhatsApp: +2349048440878.'])[1];
 const past=[],say=(t,me)=>{const p=document.createElement('p');p.textContent=t;if(me)p.className='me';$('#log').append(p);$('#log').scrollTop=1e6;return p};
 say('Hello. How can I help you?');
 $('#cbtn').onclick=()=>{const c=$('#chat');c.hidden=!c.hidden;$('#cbtn').setAttribute('aria-expanded',!c.hidden)};
 $('#cf').onsubmit=async e=>{e.preventDefault();const q=$('#cq').value.trim();if(!q)return;$('#cq').value='';say(q,true);past.push({role:'user',content:q});const p=say('…');let a;
 if(live)try{const r=await fn('chat',{messages:past.slice(-8)});if(r.ok)a=(await r.json()).reply}catch{}
 a=a||answer(q);p.textContent=a;past.push({role:'assistant',content:a})};
+function guard(f){if(f.wid===undefined&&window.turnstile){const d=document.createElement('div');d.className='full';f.append(d);f.wid=turnstile.render(d,{sitekey:C.turnstile})}}
 if(live){api('testimonials?select=name,role,quote&published=eq.true&order=created_at.desc').then(r=>r.ok?r.json():[]).then(rows=>{if(rows.length)$('#quotes').replaceChildren(...rows.map(t=>{const d=document.createElement('div');d.className='course';const a=document.createElement('p'),b=document.createElement('strong');a.textContent=t.quote;b.textContent=t.name+', '+t.role;d.append(a,b);return d}))}).catch(()=>{});
 if(C.turnstile){const s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';document.head.append(s);
-$$('form[data-kind]').forEach(f=>f.addEventListener('focusin',()=>{if(f.wid===undefined&&window.turnstile){const d=document.createElement('div');d.className='full';f.append(d);f.wid=turnstile.render(d,{sitekey:C.turnstile})}}))}}
+$$('form[data-kind]').forEach(f=>f.addEventListener('focusin',()=>guard(f)))}}
 </script>
+<button class="btn line" id="mus" aria-pressed="false">♪ Music</button>
+<script>
+let ac,gain,next=0,step=0,on=true;try{on=localStorage.getItem('music')!=='off'}catch{}
+const chords=[[261.6,329.6,392],[220,261.6,329.6],[174.6,220,261.6],[196,246.9,293.7]],mel=[523.3,587.3,659.3,784,880];
+function tone(f,t,d,v,type){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+Math.min(.8,d/3));g.gain.linearRampToValueAtTime(0,t+d);o.connect(g).connect(gain);o.start(t);o.stop(t+d)}
+function tick(){while(next<ac.currentTime+1){chords[(step>>3)%4].forEach(f=>step%8||tone(f/2,next,5,.12,'sine'));if(step%2==0)tone(mel[(step*3+(step>>4))%5],next,1.4,.07,'triangle');next+=.6;step++}}
+function play(){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;if(!ac){ac=new A();gain=ac.createGain();gain.gain.value=.5;gain.connect(ac.destination);next=ac.currentTime;setInterval(()=>ac.state==='running'&&tick(),250)}ac.resume().then(tick)}
+const mb=$('#mus'),label=()=>{mb.textContent=on?'♪ Music on':'♪ Music off';mb.setAttribute('aria-pressed',on)};label();
+mb.onclick=()=>{if(on&&(!ac||ac.state!=='running'))return play();on=!on;try{localStorage.setItem('music',on?'on':'off')}catch{}on?play():ac&&ac.suspend();label()};
+const first=e=>{if(on&&!e.target.closest('#mus'))play()};addEventListener('click',first,{once:true,capture:true});addEventListener('keydown',first,{once:true});
+document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():on&&ac.resume()});
+</script>
+<script>if(live&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script>
 </body>
 </html>
