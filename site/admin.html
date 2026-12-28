@@ -3,7 +3,7 @@
 <h1>VIRTUAL-U Admin</h1><p id="msg" role="status"></p>
 <div id="login"><input id="em" type="email" placeholder="Email"><input id="pw" type="password" placeholder="Password"><button id="in">Sign in</button></div>
 <div id="panel" hidden><h2>Contact links</h2><label>WhatsApp number with country code<input id="whatsapp"></label><label>Instagram username<input id="instagram"></label><label>Company email<input id="email" type="email"></label><button id="save">Save links</button>
-<h2>Pictures</h2><p>Choose a file and it goes live. Landscape pictures work best.</p><div id="pics"></div><h2>Latest applications and messages</h2><div id="subs"></div><p><button id="out">Sign out</button></p></div>
+<h2>Pictures</h2><p>Choose a file and it goes live. Landscape pictures work best.</p><div id="pics"></div><h2>Published testimonials</h2><div id="tms"></div><h2>Latest applications and messages</h2><div id="subs"></div><p><button id="out">Sign out</button></p></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script>
 <script>
 const $=i=>document.getElementById(i),say=t=>$('msg').textContent=t,db=supabase.createClient(CFG.url,CFG.key);
@@ -11,7 +11,9 @@ const put=rows=>db.from('settings').upsert(rows).then(({error})=>say(error?error
 async function show(){const{data:{session}}=await db.auth.getSession();$('login').hidden=!!session;$('panel').hidden=!session;if(!session)return;
 const{data:s}=await db.from('settings').select();for(const r of s||[])if($(r.key))$(r.key).value=r.value;
 const{data:m}=await db.from('submissions').select().order('created_at',{ascending:false}).limit(50);
-$('subs').replaceChildren(...(m||[]).map(r=>{const p=document.createElement('pre');p.textContent=r.kind+' | '+new Date(r.created_at).toLocaleString()+'\n'+Object.entries(r.data).map(e=>e.join(': ')).join('\n');return p}))}
+$('subs').replaceChildren(...(m||[]).map(r=>{const p=document.createElement('pre');p.textContent=r.kind+' | '+new Date(r.created_at).toLocaleString()+'\n'+Object.entries(r.data).map(e=>e.join(': ')).join('\n');if(r.kind==='testimonial'){const b=document.createElement('button');b.textContent='Publish';b.onclick=async()=>{b.disabled=true;const d=r.data;const{error}=await db.from('testimonials').insert({name:d['Full name'],role:d['Course or service'],quote:d['Your experience']});say(error?error.message:'Published.');show()};p.append('\n',b)}return p}));
+const{data:t}=await db.from('testimonials').select().order('created_at',{ascending:false});
+$('tms').replaceChildren(...(t||[]).map(x=>{const p=document.createElement('pre'),b=document.createElement('button');p.textContent=x.name+': '+x.quote+'\n';b.textContent='Remove';b.onclick=async()=>{await db.from('testimonials').delete().eq('id',x.id);show()};p.append(b);return p}))}
 $('in').onclick=async()=>{const{error}=await db.auth.signInWithPassword({email:$('em').value,password:$('pw').value});say(error?error.message:'');show()};
 $('out').onclick=async()=>{await db.auth.signOut();location.reload()};
 $('save').onclick=()=>put(['whatsapp','instagram','email'].map(k=>({key:k,value:$(k).value.trim()})));

@@ -16,3 +16,10 @@
 | Supabase | none | Only the SQL and your admin user |
 
 Never put the service_role or secret key, or the database password, in Netlify, GitHub or the site.
+
+## Chat, spam protection, email alerts, testimonials
+1. Run supabase/02_update.sql.
+2. Netlify: add TURNSTILE_SITE_KEY, then redeploy.
+3. Supabase > Edge Functions > Secrets: TURNSTILE_SECRET_KEY, RESEND_API_KEY, EMAIL_FROM, ADMIN_EMAIL, ANTHROPIC_API_KEY, SITE_URL (your exact site address, no trailing slash). CHAT_MODEL is optional.
+4. Deploy: supabase functions deploy submit ; supabase functions deploy chat (JWT verification off, see config.toml).
+5. Set a monthly spend limit on your Anthropic account. Say in your privacy notice that chat messages are processed by Anthropic.

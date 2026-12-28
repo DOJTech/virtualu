@@ -1,3 +1,3 @@
 [build]
   publish = "site"
-  command = """test -n "$SUPABASE_URL" && test -n "$SUPABASE_ANON_KEY" && printf "window.CFG={url:'%s',key:'%s'}" "$SUPABASE_URL" "$SUPABASE_ANON_KEY" > site/config.js"""
+  command = """test -n "$SUPABASE_URL" && test -n "$SUPABASE_ANON_KEY" && printf "window.CFG={url:'%s',key:'%s',turnstile:'%s'}" "$SUPABASE_URL" "$SUPABASE_ANON_KEY" "$TURNSTILE_SITE_KEY" > site/config.js"""
