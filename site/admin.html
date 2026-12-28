@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>VIRTUAL-U Admin</title>
+<style>body{font:16px system-ui;max-width:640px;margin:24px auto;padding:0 16px;color:#102b50}input{display:block;width:100%;box-sizing:border-box;padding:10px;margin:6px 0 14px}button{padding:10px 18px;background:#c79d4d;border:0;border-radius:6px;font-weight:700}pre{white-space:pre-wrap;background:#edf2f8;padding:12px}</style>
+<h1>VIRTUAL-U Admin</h1><p id="msg" role="status"></p>
+<div id="login"><input id="em" type="email" placeholder="Email"><input id="pw" type="password" placeholder="Password"><button id="in">Sign in</button></div>
+<div id="panel" hidden><h2>Contact links</h2><label>WhatsApp number with country code<input id="whatsapp"></label><label>Instagram username<input id="instagram"></label><label>Company email<input id="email" type="email"></label><button id="save">Save links</button>
+<h2>Pictures</h2><p>Choose a file and it goes live. Landscape pictures work best.</p><div id="pics"></div><h2>Latest applications and messages</h2><div id="subs"></div><p><button id="out">Sign out</button></p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script>
+<script>
+const $=i=>document.getElementById(i),say=t=>$('msg').textContent=t,db=supabase.createClient(CFG.url,CFG.key);
+const put=rows=>db.from('settings').upsert(rows).then(({error})=>say(error?error.message:'Saved.'));
+async function show(){const{data:{session}}=await db.auth.getSession();$('login').hidden=!!session;$('panel').hidden=!session;if(!session)return;
+const{data:s}=await db.from('settings').select();for(const r of s||[])if($(r.key))$(r.key).value=r.value;
+const{data:m}=await db.from('submissions').select().order('created_at',{ascending:false}).limit(50);
+$('subs').replaceChildren(...(m||[]).map(r=>{const p=document.createElement('pre');p.textContent=r.kind+' | '+new Date(r.created_at).toLocaleString()+'\n'+Object.entries(r.data).map(e=>e.join(': ')).join('\n');return p}))}
+$('in').onclick=async()=>{const{error}=await db.auth.signInWithPassword({email:$('em').value,password:$('pw').value});say(error?error.message:'');show()};
+$('out').onclick=async()=>{await db.auth.signOut();location.reload()};
+$('save').onclick=()=>put(['whatsapp','instagram','email'].map(k=>({key:k,value:$(k).value.trim()})));
+for(const n of ['home','about','academy','careers','tutors']){const l=document.createElement('label');l.textContent=n+' picture';const i=document.createElement('input');i.type='file';i.accept='image/jpeg,image/png,image/webp';l.append(i);$('pics').append(l);
+i.onchange=async()=>{const f=i.files[0];if(!f)return;say('Uploading...');const path=n+'-'+Date.now();const{error}=await db.storage.from('media').upload(path,f,{contentType:f.type});if(error)return say(error.message);put([{key:'img_'+n,value:db.storage.from('media').getPublicUrl(path).data.publicUrl}])}}
+show();
+</script>
