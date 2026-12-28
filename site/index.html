@@ -87,6 +87,15 @@ body{background:radial-gradient(ellipse at 0 35%,#0f7a4a26,transparent 55%),radi
 #cf{display:flex;gap:8px;padding:0;background:none;box-shadow:none}#cf .btn{margin:0}
 #mus{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;margin:0;padding:8px 14px;background:#100d08;color:#f6dc94}
 footer{padding-bottom:96px}
+.logo{cursor:pointer}.logo img:first-child{transition:filter .3s}.logo.playing img:first-child{filter:drop-shadow(0 0 9px #f6dc94)}
+.pic:not(.own){animation:glow 5s ease-in-out infinite}
+@keyframes glow{0%,100%{filter:brightness(.35)}50%{filter:brightness(1.5)}}
+@media(max-width:1150px){#menu{display:block;margin:0;padding:6px 14px;color:var(--head)}nav{display:none;width:100%;flex-direction:column;gap:6px;max-height:70dvh;overflow:auto}nav.open{display:flex}}
+.courses{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
+#chat{max-height:calc(100dvh - 100px)}#log{flex:1;min-height:0}
+img,iframe{max-width:100%}h1,h2,h3,p,a{overflow-wrap:break-word}
+@media(max-width:380px){h1,.home h1{font-size:2.2rem}.word{font-size:.95rem}}
+@media(max-height:500px){.home .w{min-height:0}#chat{bottom:8px;top:8px;max-height:none;z-index:30}#chat strong+small{display:none}}
 </style>
 </head>
 <body>
@@ -96,6 +105,7 @@ footer{padding-bottom:96px}
 
 <div class="page" id="home">
 <div class="hero home"><div class="w"><div><h1>Your future is not out of reach. It’s within U.</h1><p>VIRTUAL-U is a digital skills and career-support academy for beginners, graduates and job seekers. Learn practical skills, build real projects and get help pursuing work.</p><a class="btn" href="#academy">Explore the Academy</a><a class="btn line" href="#admissions">Apply now</a></div><div class="u"><p>Learn. Earn. Work From Anywhere.</p></div></div></div>
+<section><figure style="max-width:720px;width:calc(100% - 40px);margin:auto;text-align:center"><img src="images/students.jpg" width="540" height="360" alt="Four young people studying together around a laptop" style="display:block;width:100%;height:auto;border-radius:16px;border:1px solid #c79d4d;box-shadow:0 30px 50px -25px #c79d4d80"><figcaption style="margin-top:16px;font-weight:600;color:var(--mute)">Learn together. Build practical skills for your future.</figcaption></figure></section>
 <section><div class="w"><img class="pic" data-img="home" src="images/home.jpg" alt=""></div></section>
 <section><div class="w two"><h2>We don’t stop at teaching.</h2><div>
 <div class="row"><h3>Practical learning</h3><p>Guided lessons, hands-on exercises and projects you can show.</p></div>
@@ -152,7 +162,7 @@ function links(s){s={whatsapp:s.whatsapp||DEF.whatsapp,instagram:s.instagram||DE
 const l=[['WhatsApp',n&&'https://wa.me/'+n],['Instagram',i&&'https://instagram.com/'+encodeURIComponent(i)],['Email',s.email&&'mailto:'+s.email]];
 $$('.links').forEach(b=>{b.replaceChildren();for(const[t,u]of l){const a=document.createElement(u?'a':'span');a.className='btn line';a.textContent=u?t:t+' (coming soon)';if(u){a.href=u;if(!u.startsWith('mailto:')){a.target='_blank';a.rel='noopener'}}b.append(a)}})}
 links({});
-if(live){$('#note').textContent='Student and tutor portals are not yet open.';api('settings?select=key,value').then(r=>r.ok?r.json():[]).then(rows=>{const s=Object.fromEntries(rows.map(r=>[r.key,r.value]));links(s);$$('[data-img]').forEach(im=>{const u=s['img_'+im.dataset.img];if(u)im.src=u})}).catch(()=>{})}
+if(live){$('#note').textContent='Student and tutor portals are not yet open.';api('settings?select=key,value').then(r=>r.ok?r.json():[]).then(rows=>{const s=Object.fromEntries(rows.map(r=>[r.key,r.value]));links(s);$$('[data-img]').forEach(im=>{const u=s['img_'+im.dataset.img];if(u){im.src=u;im.classList.add('own')}})}).catch(()=>{})}
 $('#courses').innerHTML='<div class="course live"><h3>Graphic Design</h3><p>Visual communication, design principles and creative projects.</p><button class="btn" id="view">View course outline</button></div>'+[2,3,4,5,6].map(n=>`<div class="course"><h3>Programme ${n}</h3><p>To be announced. Title and curriculum are awaiting confirmation.</p></div>`).join('');
 const field=(label,type='text',extra='')=>`<label>${label}<input type="${type}" required ${extra}></label>`;
 const pick=(label,opts)=>`<label>${label}<select required><option value="">Select</option>${opts.map(o=>`<option>${o}</option>`).join('')}</select></label>`;
@@ -204,6 +214,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('a,button');if(!t
 <button class="btn" id="cbtn" aria-expanded="false">Ask us</button><div id="chat" role="dialog" aria-label="Customer care" hidden><strong>VIRTUAL-U customer care</strong><small>Automated answers. Don’t share passwords or card details.</small><div id="log" aria-live="polite"></div><form id="cf"><input id="cq" aria-label="Your question" maxlength="500" required placeholder="Type your question"><button class="btn">Send</button></form></div>
 <script>
 const faq=[[/^\s*(hi|hello|hey|good (morning|afternoon|evening))\b/i,'Hello and welcome! I’m happy to help. Ask me about courses, admissions, career support or teaching with us.'],
+[/about|virtual.?u|what do you|vision|mission/i,'VIRTUAL-U is a digital skills and career-support academy for beginners, graduates and job seekers. Learn. Earn. Work From Anywhere.'],
 [/thank/i,'You’re very welcome. We wish you every success!'],
 [/contact|whatsapp|email|instagram|human|person|phone number|call/i,'We’d love to hear from you. WhatsApp: +2349048440878. Email: virtual.uworld@gmail.com. Instagram: @virtualu.academy.'],
 [/course|class|programme|study|design/i,'Great choice to start learning! Graphic Design is our first pathway; five more are being confirmed. Proposed duration is 8 weeks.'],
@@ -212,29 +223,34 @@ const faq=[[/^\s*(hi|hello|hey|good (morning|afternoon|evening))\b/i,'Hello and 
 [/laptop|computer|internet/i,'You’ll need a laptop or desktop, reliable internet and time for scheduled sessions.'],
 [/career|job|cv|work/i,'We’re glad to support your job search. Career support helps students and eligible applicants; it cannot guarantee a job or visa.'],
 [/tutor|teach/i,'We’d be glad to hear from you. Send your expression of interest on the Become a tutor page.']];
-const answer=q=>(faq.find(f=>f[0].test(q))||[0,'Good question! Our team can answer that on WhatsApp: +2349048440878.'])[1];
+const answer=q=>(faq.find(f=>f[0].test(q))||[0,'That one needs our team. Please chat with us on WhatsApp: https://wa.me/2349048440878'])[1];
 const past=[],say=(t,me)=>{const p=document.createElement('p');p.textContent=t;if(me)p.className='me';$('#log').append(p);$('#log').scrollTop=1e6;return p};
 say('Hello. How can I help you?');
 $('#cbtn').onclick=()=>{const c=$('#chat');c.hidden=!c.hidden;$('#cbtn').setAttribute('aria-expanded',!c.hidden)};
 $('#cf').onsubmit=async e=>{e.preventDefault();const q=$('#cq').value.trim();if(!q)return;$('#cq').value='';say(q,true);past.push({role:'user',content:q});const p=say('…');let a;
 if(live)try{const r=await fn('chat',{messages:past.slice(-8)});if(r.ok)a=(await r.json()).reply}catch{}
-a=a||answer(q);p.textContent=a;past.push({role:'assistant',content:a})};
+a=a||answer(q);p.textContent=a;if(/wa\.me|2349048440878/.test(a)){const w=document.createElement('a');w.href='https://wa.me/2349048440878';w.target='_blank';w.rel='noopener';w.className='btn';w.textContent='Chat on WhatsApp';p.append(document.createElement('br'),w)}past.push({role:'assistant',content:a})};
 function guard(f){if(f.wid===undefined&&window.turnstile){const d=document.createElement('div');d.className='full';f.append(d);f.wid=turnstile.render(d,{sitekey:C.turnstile})}}
 if(live){api('testimonials?select=name,role,quote&published=eq.true&order=created_at.desc').then(r=>r.ok?r.json():[]).then(rows=>{if(rows.length)$('#quotes').replaceChildren(...rows.map(t=>{const d=document.createElement('div');d.className='course';const a=document.createElement('p'),b=document.createElement('strong');a.textContent=t.quote;b.textContent=t.name+', '+t.role;d.append(a,b);return d}))}).catch(()=>{});
 if(C.turnstile){const s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';document.head.append(s);
 $$('form[data-kind]').forEach(f=>f.addEventListener('focusin',()=>guard(f)))}}
 </script>
-<button class="btn line" id="mus" aria-pressed="false">♪ Music</button>
 <script>
-let ac,gain,next=0,step=0,on=true;try{on=localStorage.getItem('music')!=='off'}catch{}
-const chords=[[261.6,329.6,392],[220,261.6,329.6],[174.6,220,261.6],[196,246.9,293.7]],mel=[523.3,587.3,659.3,784,880];
+let ac,gain,next=0,step=0,on=true;
+/* key, chords (+100 = minor), seconds per beat, melody steps, sound */
+const songs=[[0,[0,109,5,7],.6,[0,2,4,3],'triangle'],[2,[0,7,109,5],.45,[4,3,1,2,0],'sine'],[-3,[100,8,3,10],.7,[0,3,2,5],'triangle'],[5,[0,5,102,7],.5,[2,4,5,4,1],'sine'],[-5,[0,104,5,7],.8,[5,3,0],'sine'],
+[3,[5,7,104,109],.4,[0,1,2,4,2],'triangle'],[-2,[0,10,5,0],.55,[3,5,2,4,0,1],'triangle'],[4,[109,5,0,7],.65,[1,4,2],'sine'],[-4,[0,102,104,5],.35,[0,2,3,5,3,2],'sine'],[1,[105,100,8,7],.75,[4,2,5,1],'triangle']];
+const hz=n=>261.63*2**(n/12),penta=[0,2,4,7,9,12];
 function tone(f,t,d,v,type){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+Math.min(.8,d/3));g.gain.linearRampToValueAtTime(0,t+d);o.connect(g).connect(gain);o.start(t);o.stop(t+d)}
-function tick(){while(next<ac.currentTime+1){chords[(step>>3)%4].forEach(f=>step%8||tone(f/2,next,5,.12,'sine'));if(step%2==0)tone(mel[(step*3+(step>>4))%5],next,1.4,.07,'triangle');next+=.6;step++}}
-function play(){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;if(!ac){ac=new A();gain=ac.createGain();gain.gain.value=.5;gain.connect(ac.destination);next=ac.currentTime;setInterval(()=>ac.state==='running'&&tick(),250)}ac.resume().then(tick)}
-const mb=$('#mus'),label=()=>{mb.textContent=on?'♪ Music on':'♪ Music off';mb.setAttribute('aria-pressed',on)};label();
-mb.onclick=()=>{if(on&&(!ac||ac.state!=='running'))return play();on=!on;try{localStorage.setItem('music',on?'on':'off')}catch{}on?play():ac&&ac.suspend();label()};
-const first=e=>{if(on&&!e.target.closest('#mus'))play()};addEventListener('click',first,{once:true,capture:true});addEventListener('keydown',first,{once:true});
+function tick(){while(next<ac.currentTime+1){const[key,prog,beat,mel,wave]=songs[Math.floor(next/60)%10];const c=prog[(step>>3)%4],root=key+c%100;
+if(step%8===0)[0,c>=100?3:4,7].forEach(i=>tone(hz(root+i)/2,next,beat*8,.11,'sine'));
+if(step%2===0||beat>.6)tone(hz(key+12+penta[mel[step%mel.length]]),next,beat*2.2,.07,wave);next+=beat;step++}}
+const logos=$$('.logo'),mark=()=>logos.forEach(l=>{const p=on&&ac&&ac.state==='running';l.setAttribute('aria-pressed',!!p);l.setAttribute('aria-label',p?'Turn music off':'Turn music on');l.title=p?'Turn music off':'Turn music on';l.classList.toggle('playing',!!p)});
+function play(){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;if(!ac){ac=new A();gain=ac.createGain();gain.gain.value=.5;gain.connect(ac.destination);ac.onstatechange=mark;setInterval(()=>ac.state==='running'&&tick(),250)}ac.resume().then(()=>{tick();mark()})}
+logos.forEach(l=>{l.setAttribute('role','button');l.addEventListener('click',e=>{e.preventDefault();if(on&&(!ac||ac.state!=='running'))return play();on=!on;on?play():ac.suspend().then(mark);mark()})});
+const first=e=>{if(on&&!e.target.closest('.logo'))play()};addEventListener('click',first,{once:true,capture:true});addEventListener('keydown',first,{once:true});
 document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():on&&ac.resume()});
+mark();play();
 </script>
 <script>if(live&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script>
 </body>

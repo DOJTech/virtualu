@@ -12,8 +12,9 @@ Deno.serve(async (req) => {
     if (!(await check.json()).success) return out({ error: "Spam check failed" }, 403);
     const { error } = await db.from("submissions").insert({ kind, data });
     if (error) return out({ error: "Not saved" }, 500);
-    await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${env("RESEND_API_KEY")}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: env("EMAIL_FROM"), to: env("ADMIN_EMAIL"), subject: `New VIRTUAL-U ${kind}`, text: Object.entries(data).map(([k, v]) => `${k}: ${v}`).join("\n") }) }).catch(console.error);
+    const mail = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${env("RESEND_API_KEY")}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ from: env("EMAIL_FROM"), to: env("ADMIN_EMAIL"), reply_to: data["Email"] ?? data["Email (not shown)"], subject: `New VIRTUAL-U ${kind}`, text: Object.entries(data).map(([k, v]) => `${k}: ${v}`).join("\n") }) }).catch(console.error);
+    if (mail && !mail.ok) console.error("Email not sent", await mail.text());
     return out({ ok: true });
   } catch { return out({ error: "Invalid" }, 400); }
 });
