@@ -127,10 +127,13 @@ body{background:radial-gradient(circle at 0 30%,#cfe2ff,transparent 45%),radial-
 .u,.u p{color:#fff}#chat{background:#fff;border-color:#1565d8}#log p{background:#eaf2ff}#log p.me{background:#cfe2ff}
 .ring{border-color:#fff;box-shadow:0 0 12px #3d8bff,inset 0 0 12px #3d8bff}.drop{background:radial-gradient(circle at 35% 30%,#fff,#8cc2ff 45%,#1565d8)}
 .orbs i{background:radial-gradient(circle at 32% 28%,#fff,#6aa8ff 30%,#0d47a1 70%)}
+.word{font:800 1.6rem Manrope,system-ui,sans-serif!important;letter-spacing:-.01em!important;filter:drop-shadow(0 2px 0 #9fc3ff) drop-shadow(0 5px 5px #0d47a140)}footer .word{filter:drop-shadow(0 2px 0 #2d6fd0) drop-shadow(0 5px 6px #0008)}
+.logo img:first-child{filter:drop-shadow(0 6px 6px #0d47a155);transform:perspective(300px) rotateY(-14deg);transition:transform .3s}.logo:hover img:first-child{transform:perspective(300px) rotateY(14deg)}.logo.playing img:first-child{filter:drop-shadow(0 0 9px #5aa7ff)}
+@media(max-width:420px){.word{font-size:1.25rem!important}}
 </style>
 </head>
 <body>
-<header><div class="w"><a class="logo" href="#home" aria-label="VIRTUAL-U home"><img src="images/mark.svg" alt=""><span class="word">VIRTUAL-U</span></a><button id="menu" class="btn line" aria-expanded="false">Menu</button><nav aria-label="Main">
+<header><div class="w"><a class="logo" href="#home" aria-label="VIRTUAL-U home"><img src="images/mark.svg" alt=""><span class="word">Virtual-U</span></a><button id="menu" class="btn line" aria-expanded="false">Menu</button><nav aria-label="Main">
 <a href="#home">Home</a><a href="#about">About us</a><a href="#academy">Academy</a><a href="#admissions">Admissions</a><a href="#careers">Career support</a><a href="#tutors">Become a tutor</a><a href="#testimonials">Testimonials</a><a href="#contact">Contact</a><a href="classroom.html">My classroom</a></nav></div></header>
 <main>
 
@@ -180,7 +183,7 @@ body{background:radial-gradient(circle at 0 30%,#cfe2ff,transparent 45%),radial-
 <section><div class="w"><div class="courses" id="quotes"><p>No testimonials yet. Yours could be the first.</p></div></div></section>
 <section class="alt"><div class="w two"><div><h2>Share your experience</h2><p>We review every testimonial before it appears.</p></div><form data-kind="testimonial"></form></div></section></div>
 </main>
-<footer><div class="w"><a class="logo" href="#home" aria-label="VIRTUAL-U home"><img src="images/mark.svg" alt=""><span class="word">VIRTUAL-U</span></a><p>Learn. Earn. Work From Anywhere.</p><p><a href="terms.html" style="color:inherit">Terms and refund policy</a></p><p><small style="opacity:.8">Built by Reflex Forge</small></p><small id="note">Website preview: forms do not send or store information, and the tutor portal is not yet open.</small></div></footer>
+<footer><div class="w"><a class="logo" href="#home" aria-label="VIRTUAL-U home"><img src="images/mark.svg" alt=""><span class="word">Virtual-U</span></a><p>Learn. Earn. Work From Anywhere.</p><p><a href="terms.html" style="color:inherit">Terms and refund policy</a></p><p><small style="opacity:.8">Built by Reflex Forge</small></p><small id="note">Website preview: forms do not send or store information, and the tutor portal is not yet open.</small></div></footer>
 <dialog id="dlg" aria-labelledby="dt"><h2 id="dt"></h2><div id="db"></div><a class="btn" href="#admissions" id="apply">Apply for this course</a><button class="btn line" id="close">Close</button></dialog>
 <script src="config.js"></script>
 <script>
