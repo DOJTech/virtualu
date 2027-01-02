@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>VIRTUAL-U Student Portal</title>
+<style>*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,sans-serif;color:#14284b;background:linear-gradient(135deg,#eaf2ff,#fff) fixed}
+header{position:sticky;top:0;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 16px;background:linear-gradient(135deg,#061a4a,#1565d8);color:#fff;z-index:3;box-shadow:0 8px 22px #0d47a166}header a{color:#fff;font-weight:800;text-decoration:none}
+button,.b{font:700 15px system-ui;border:0;border-radius:10px;padding:10px 16px;color:#fff;background:linear-gradient(#3d8bff,#1257d6);box-shadow:0 4px 0 #0a3388;cursor:pointer;text-decoration:none;display:inline-block}
+.wrap{display:grid;grid-template-columns:250px 1fr;gap:22px;max-width:1100px;margin:auto;padding:20px}
+nav{background:#0a2a6b;border-radius:18px;padding:12px;align-self:start}nav button,nav summary{display:block;width:100%;text-align:left;background:none;box-shadow:none;color:#fff;padding:10px;font-weight:700;cursor:pointer}nav details button{padding-left:26px;font-weight:400}nav button[aria-current]{background:#1565d8}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:20px}
+.card{background:#fff;border-radius:18px;padding:20px;box-shadow:0 7px 0 #c5d8f7,0 24px 34px -18px #0d47a199;transition:transform .2s;overflow-wrap:anywhere}.card:hover{transform:perspective(700px) rotateX(4deg) translateY(-4px)}.card.blue{background:linear-gradient(145deg,#1565d8,#0a2a6b);color:#fff}
+progress{width:100%;height:12px}input,textarea{display:block;width:100%;font:inherit;padding:11px;border:1px solid #c5d8f7;border-radius:10px;margin:0 0 12px}#m{display:none}[hidden]{display:none!important}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}#m{display:block}nav{display:none}nav.open{display:block}}</style></head><body>
+<header><a href="index.html">← VIRTUAL-U</a><span id="who"></span><button id="m">Menu</button></header>
+<form id="login" class="card" style="max-width:380px;margin:40px auto" hidden><h2>Student sign in</h2><input id="em" type="email" placeholder="Email" required><input id="pw" type="password" placeholder="Password" required><button>Sign in</button><p id="err" role="status"></p></form>
+<div class="wrap" id="app" hidden><nav id="nav"></nav><main><p id="note"></p><h1 id="title"></h1><div id="view" class="cards"></div></main></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script>
+<script>
+const $=i=>document.getElementById(i),db=window.CFG&&window.supabase?supabase.createClient(CFG.url,CFG.key):null;
+const names={dashboard:'Dashboard',live:'Live class meetings',course:'My course',campus:'My campus',batch:'My batch',schedule:'Schedule and curriculum',project:'Project submission',certificate:'Certificate',assignments:'Assignments',assessments:'Assessments',profile:'Profile',settings:'Settings',announcements:'Announcements',videos:'Class courses',free:'Free courses',ticket:'Create ticket',tickets:'All tickets'};
+const menu=[['',['dashboard']],['Academics',['live','course','campus','batch','schedule','project','certificate','assignments','assessments']],['Personal',['profile','settings']],['Broadcasts',['announcements']],['e-Learning',['videos','free']],['Contact support',['ticket','tickets']]];
+let me={name:'Sample Student',course:'Graphic Design',batch:'Not batched yet',campus:'Online',fee_total:0,fee_paid:0},items=[{section:'announcements',title:'Welcome',body:'Your announcements will appear here.'}],mine=[],user,page='dashboard';
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
+const card=(title,body,cls,link)=>{const c=el('div','', 'card '+(cls||''));c.append(el('h3',title),el('p',body));if(/^https:/.test(link||'')){const a=el('a','Open','b');a.href=link;a.target='_blank';a.rel='noopener';c.append(a)}$('view').append(c);return c};
+const form=(fields,label,send)=>{const f=el('form','','card');for(const[ph,type]of fields){const i=el(type==='area'?'textarea':'input');i.placeholder=ph;i.required=true;if(type!=='area')i.type=type;f.append(i)}const out=el('p');f.append(el('button',label),out);f.onsubmit=async e=>{e.preventDefault();if(!db){out.textContent='Preview only: nothing was sent.';return}const{error}=await send([...f.querySelectorAll('input,textarea')].map(i=>i.value));out.textContent=error?error.message:'Done.';if(!error){f.reset();load()}};$('view').append(f)};
+const money=n=>'NGN '+Number(n).toLocaleString();
+function show(p){page=p;$('title').textContent=names[p];$('view').replaceChildren();$('nav').classList.remove('open');for(const b of document.querySelectorAll('nav button'))b.dataset.p===p?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
+if(p==='dashboard'){const c=card('Tuition',me.fee_total?money(me.fee_paid)+' of '+money(me.fee_total):'Fees are not set yet.','blue');if(me.fee_total){const g=el('progress');g.max=me.fee_total;g.value=me.fee_paid;c.append(g)}card('Course',me.course);card('Campus',me.campus);card('Batch',me.batch);card('Account officer','Questions about fees or your account? Chat with us.','', 'https://wa.me/2349048440878')}
+else if(['course','campus','batch'].includes(p))card(names[p],me[p]);
+else if(p==='profile')card(me.name,(user?user.email+' · ':'')+'Student');
+else if(p==='settings')form([['New password (8 or more characters)','password']],'Change password',([v])=>db.auth.updateUser({password:v}));
+else if(p==='project'||p==='ticket')form([[p==='project'?'Project title':'Subject','text'],[p==='project'?'Link to your work and notes':'How can we help?','area']],p==='project'?'Submit project':'Send ticket',([t,b])=>db.from('tickets').insert({kind:p,title:t,body:b}));
+else{const list=p==='tickets'?mine:items.filter(i=>i.section===p);list.forEach(i=>card(i.title,i.body,'',i.link));if(!list.length)card('Nothing here yet','Please check back soon.')}}
+for(const[group,list]of menu){let box=$('nav');if(group){box=el('details');box.append(el('summary',group));$('nav').append(box)}for(const p of list){const b=el('button',names[p]);b.dataset.p=p;b.onclick=()=>show(p);box.append(b)}}
+const out=el('button','Logout');out.onclick=async()=>{if(db){await db.auth.signOut();location.reload()}else location.href='index.html'};$('nav').append(out);
+$('m').onclick=()=>$('nav').classList.toggle('open');
+async function load(){if(db){const{data:{session}}=await db.auth.getSession();if(!session){$('login').hidden=false;$('app').hidden=true;return}user=session.user;
+const[s,i,t]=await Promise.all([db.from('students').select().eq('user_id',user.id).maybeSingle(),db.from('items').select().order('id',{ascending:false}),db.from('tickets').select().eq('user_id',user.id).order('id',{ascending:false})]);
+me=s.data||{name:user.email,course:'Not assigned yet',batch:'Not batched yet',campus:'Not assigned yet',fee_total:0,fee_paid:0};items=(i.data||[]).filter(x=>!x.course||x.course===me.course);mine=t.data||[]}else $('note').textContent='Preview with sample information. Nothing is saved.';
+$('login').hidden=true;$('app').hidden=false;$('who').textContent=me.name;show(page)}
+$('login').onsubmit=async e=>{e.preventDefault();const{error}=await db.auth.signInWithPassword({email:$('em').value,password:$('pw').value});$('err').textContent=error?error.message:'';if(!error)load()};
+load();
+</script></body></html>
