@@ -131,7 +131,7 @@ body{background:radial-gradient(circle at 0 30%,#cfe2ff,transparent 45%),radial-
 </head>
 <body>
 <header><div class="w"><a class="logo" href="#home" aria-label="VIRTUAL-U home"><img src="images/mark.svg" alt=""><span class="word">VIRTUAL-U</span></a><button id="menu" class="btn line" aria-expanded="false">Menu</button><nav aria-label="Main">
-<a href="#home">Home</a><a href="#about">About us</a><a href="#academy">Academy</a><a href="#admissions">Admissions</a><a href="#careers">Career support</a><a href="#tutors">Become a tutor</a><a href="#testimonials">Testimonials</a><a href="#contact">Contact</a><a href="portal.html">Student portal</a></nav></div></header>
+<a href="#home">Home</a><a href="#about">About us</a><a href="#academy">Academy</a><a href="#admissions">Admissions</a><a href="#careers">Career support</a><a href="#tutors">Become a tutor</a><a href="#testimonials">Testimonials</a><a href="#contact">Contact</a><a href="classroom.html">My classroom</a></nav></div></header>
 <main>
 
 <div class="page" id="home">
@@ -141,6 +141,7 @@ body{background:radial-gradient(circle at 0 30%,#cfe2ff,transparent 45%),radial-
 <div class="row"><h3>Practical learning</h3><p>Guided lessons, hands-on exercises and projects you can show.</p></div>
 <div class="row"><h3>Career support</h3><p>Help with job applications, for students and eligible external applicants.</p></div>
 <div class="row"><h3>Online, across borders</h3><p>Join from wherever you are with a computer and a reliable internet connection.</p></div></div></div></section>
+<section><div class="w"><h2>Already paid? Your classroom is waiting.</h2><p>Sign in with your access code to see your course and join your class.</p><a class="btn" href="classroom.html">Enter My Classroom</a></div></section>
 <section class="alt"><div class="w"><h2>Take your first step.</h2><p>Tell us about your goals and your readiness to study online.</p><a class="btn" href="#admissions">Start your application</a></div></section></div>
 
 <div class="page" id="about">
@@ -179,7 +180,7 @@ body{background:radial-gradient(circle at 0 30%,#cfe2ff,transparent 45%),radial-
 <section><div class="w"><div class="courses" id="quotes"><p>No testimonials yet. Yours could be the first.</p></div></div></section>
 <section class="alt"><div class="w two"><div><h2>Share your experience</h2><p>We review every testimonial before it appears.</p></div><form data-kind="testimonial"></form></div></section></div>
 </main>
-<footer><div class="w"><a class="logo" href="#home" aria-label="VIRTUAL-U home"><img src="images/mark.svg" alt=""><span class="word">VIRTUAL-U</span></a><p>Learn. Earn. Work From Anywhere.</p><p><a href="terms.html" style="color:inherit">Terms and refund policy</a></p><small id="note">Website preview: forms do not send or store information, and the tutor portal is not yet open.</small></div></footer>
+<footer><div class="w"><a class="logo" href="#home" aria-label="VIRTUAL-U home"><img src="images/mark.svg" alt=""><span class="word">VIRTUAL-U</span></a><p>Learn. Earn. Work From Anywhere.</p><p><a href="terms.html" style="color:inherit">Terms and refund policy</a></p><p><small style="opacity:.8">Built by Reflex Forge</small></p><small id="note">Website preview: forms do not send or store information, and the tutor portal is not yet open.</small></div></footer>
 <dialog id="dlg" aria-labelledby="dt"><h2 id="dt"></h2><div id="db"></div><a class="btn" href="#admissions" id="apply">Apply for this course</a><button class="btn line" id="close">Close</button></dialog>
 <script src="config.js"></script>
 <script>
@@ -187,17 +188,17 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const C=window.CFG||{},live=!!(C.url&&C.key);
 const fn=(n,b)=>fetch(C.url+'/functions/v1/'+n,{method:'POST',headers:{apikey:C.key,'Content-Type':'application/json'},body:JSON.stringify(b)});
 const api=(p,o={})=>fetch(C.url+'/rest/v1/'+p,{...o,headers:{apikey:C.key,'Content-Type':'application/json'}});
-const DEF={whatsapp:'+2349048440878',instagram:'virtualu.academy',email:'virtual.uworld@gmail.com'};
+const DEF={whatsapp:'+2347072090139',instagram:'virtualu.academy',email:'virtual.uworld@gmail.com'};
 function links(s){s={whatsapp:s.whatsapp||DEF.whatsapp,instagram:s.instagram||DEF.instagram,email:s.email||DEF.email};const n=(s.whatsapp||'').replace(/\D/g,''),i=(s.instagram||'').replace(/^.*instagram\.com\/|[@\/]/g,'');
 const l=[['WhatsApp',n&&'https://wa.me/'+n],['Instagram',i&&'https://instagram.com/'+encodeURIComponent(i)],['Email',s.email&&'mailto:'+s.email]];
 $$('.links').forEach(b=>{b.replaceChildren();for(const[t,u]of l){const a=document.createElement(u?'a':'span');a.className='btn line';a.textContent=u?t:t+' (coming soon)';if(u){a.href=u;if(!u.startsWith('mailto:')){a.target='_blank';a.rel='noopener'}}b.append(a)}})}
 links({});
 if(live){$('#note').textContent='The tutor portal is not yet open.';api('settings?select=key,value').then(r=>r.ok?r.json():[]).then(rows=>{const s=Object.fromEntries(rows.map(r=>[r.key,r.value]));links(s);$$('[data-img]').forEach(im=>{const u=s['img_'+im.dataset.img];if(u){im.src=u;im.classList.add('own')}})}).catch(()=>{})}
-$('#courses').innerHTML='<div class="course live"><h3>Graphic Design</h3><p>Visual communication, design principles and creative projects.</p><button class="btn" id="view">View course outline</button></div>'+[2,3,4,5,6].map(n=>`<div class="course"><h3>Programme ${n}</h3><p>To be announced. Title and curriculum are awaiting confirmation.</p></div>`).join('');
+$('#courses').innerHTML='<div class="course"><h3>Video Editing</h3><p>Cut, sound and colour videos that tell a story.</p><a class="btn" href="#admissions">Apply now</a></div>'+'<div class="course live"><h3>Graphic Design</h3><p>Visual communication, design principles and creative projects.</p><button class="btn" id="view">View course outline</button></div>'+[3,4,5,6].map(n=>`<div class="course"><h3>Programme ${n}</h3><p>To be announced. Title and curriculum are awaiting confirmation.</p></div>`).join('');
 const field=(label,type='text',extra='')=>`<label>${label}<input type="${type}" required ${extra}></label>`;
 const pick=(label,opts)=>`<label>${label}<select required><option value="">Select</option>${opts.map(o=>`<option>${o}</option>`).join('')}</select></label>`;
 $$('form').forEach(f=>{const k=f.dataset.kind;let h=field('Full name','text','autocomplete="name"')+field('Email','email','autocomplete="email"')+field('Country','text','autocomplete="country-name"')+field('Phone or WhatsApp, with country code','tel','autocomplete="tel"');
-if(k==='application')h+=pick('Course',['Graphic Design','Not sure yet'])+pick('Laptop or desktop access',['I own one','I can borrow or share one','No access'])+pick('Can you attend scheduled sessions?',['Yes','Sometimes','No'])+pick('Reliable internet access?',['Yes','Sometimes','No']);
+if(k==='application')h+=pick('Course',['Video Editing','Graphic Design','Not sure yet'])+pick('Laptop or desktop access',['I own one','I can borrow or share one','No access'])+pick('Can you attend scheduled sessions?',['Yes','Sometimes','No'])+pick('Reliable internet access?',['Yes','Sometimes','No']);
 if(k.startsWith('expression'))h+=field('Subject you can teach')+field('Years of experience','number','min="0"');
 if(k==='enquiry')h+=pick('Topic',['Courses','Admissions','Career support','Partnership','Other']);
 if(k==='testimonial')h=field('Full name')+field('Email (not shown)','email')+field('Course or service')+pick('May we publish your name and words?',['Yes']);
@@ -246,22 +247,22 @@ document.addEventListener('click',e=>{const t=e.target.closest('a,button');if(!t
 const faq=[[/^\s*(hi|hello|hey|good (morning|afternoon|evening))\b/i,'Hello and welcome! I’m happy to help. Ask me about courses, admissions, career support or teaching with us.'],
 [/about|virtual.?u|what do you|vision|mission/i,'VIRTUAL-U is a digital skills and career-support academy for beginners, graduates and job seekers. Learn. Earn. Work From Anywhere.'],
 [/thank/i,'You’re very welcome. We wish you every success!'],
-[/contact|whatsapp|email|instagram|human|person|phone number|call/i,'We’d love to hear from you. WhatsApp: +2349048440878. Email: virtual.uworld@gmail.com. Instagram: @virtualu.academy.'],
-[/course|class|programme|study|design/i,'Great choice to start learning! Graphic Design is our first pathway; five more are being confirmed. Proposed duration is 8 weeks.'],
+[/contact|whatsapp|email|instagram|human|person|phone number|call/i,'We’d love to hear from you. WhatsApp: +2347072090139. Email: virtual.uworld@gmail.com. Instagram: @virtualu.academy.'],
+[/course|class|programme|study|design/i,'Great choice to start learning! We offer Video Editing and Graphic Design, with four more courses being confirmed. Proposed duration is 8 weeks.'],
 [/appl|admi|join|enrol|register/i,'Wonderful! Open the Admissions page and complete the form. We review it, then share the decision, dates and any fees.'],
-[/fee|price|cost|pay/i,'Fees are still being confirmed, and you will see them before you commit. Message us on WhatsApp: +2349048440878.'],
+[/fee|price|cost|pay/i,'Fees are still being confirmed, and you will see them before you commit. Message us on WhatsApp: +2347072090139.'],
 [/laptop|computer|internet/i,'You’ll need a laptop or desktop, reliable internet and time for scheduled sessions.'],
 [/career|job|cv|work/i,'We’re glad to support your job search. Career support helps students and eligible applicants; it cannot guarantee a job or visa.'],
 [/tutor|teach/i,'We’d be glad to hear from you. Send your expression of interest on the Become a tutor page.']];
-const answer=q=>(faq.find(f=>f[0].test(q))||[0,'That one needs our team. Please chat with us on WhatsApp: https://wa.me/2349048440878'])[1];
+const answer=q=>(faq.find(f=>f[0].test(q))||[0,'That one needs our team. Please chat with us on WhatsApp: https://wa.me/2347072090139'])[1];
 const past=[],say=(t,me)=>{const p=document.createElement('p');p.textContent=t;if(me)p.className='me';$('#log').append(p);$('#log').scrollTop=1e6;return p};
 say('Hello. How can I help you?');
 $('#cbtn').onclick=()=>{const c=$('#chat');c.hidden=!c.hidden;$('#cbtn').setAttribute('aria-expanded',!c.hidden)};
 $('#cf').onsubmit=async e=>{e.preventDefault();const q=$('#cq').value.trim();if(!q)return;$('#cq').value='';say(q,true);past.push({role:'user',content:q});const p=say('…');let a;
 if(live)try{const r=await fn('chat',{messages:past.slice(-8)});if(r.ok)a=(await r.json()).reply}catch{}
-a=a||answer(q);p.textContent=a;if(/wa\.me|2349048440878/.test(a)){const w=document.createElement('a');w.href='https://wa.me/2349048440878';w.target='_blank';w.rel='noopener';w.className='btn';w.textContent='Chat on WhatsApp';p.append(document.createElement('br'),w)}past.push({role:'assistant',content:a})};
+a=a||answer(q);p.textContent=a;if(/wa\.me|2347072090139/.test(a)){const w=document.createElement('a');w.href='https://wa.me/2347072090139';w.target='_blank';w.rel='noopener';w.className='btn';w.textContent='Chat on WhatsApp';p.append(document.createElement('br'),w)}past.push({role:'assistant',content:a})};
 function guard(f){if(f.wid===undefined&&window.turnstile){const d=document.createElement('div');d.className='full';f.append(d);f.wid=turnstile.render(d,{sitekey:C.turnstile})}}
-if(live){api('testimonials?select=name,role,quote&published=eq.true&order=created_at.desc').then(r=>r.ok?r.json():[]).then(rows=>{if(rows.length)$('#quotes').replaceChildren(...rows.map(t=>{const d=document.createElement('div');d.className='course';const a=document.createElement('p'),b=document.createElement('strong');a.textContent=t.quote;b.textContent=t.name+', '+t.role;d.append(a,b);return d}))}).catch(()=>{});
+if(live){api('testimonials?select=*&published=eq.true&order=created_at.desc').then(r=>r.ok?r.json():[]).then(rows=>{if(rows.length)$('#quotes').replaceChildren(...rows.map(t=>{const d=document.createElement('div');d.className='course';const a=document.createElement('p'),b=document.createElement('strong');a.textContent=t.quote;b.textContent=t.name+', '+t.role;if(/^https:/.test(t.photo||'')){const m=document.createElement('img');m.src=t.photo;m.alt=t.name;m.style.cssText='width:96px;height:96px;border-radius:50%;object-fit:cover';d.append(m)}d.append(a,b);return d}))}).catch(()=>{});
 if(C.turnstile){const s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';document.head.append(s);
 $$('form[data-kind]').forEach(f=>f.addEventListener('focusin',()=>guard(f)))}}
 </script>

@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>My Classroom | VIRTUAL-U</title>
+<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;font:17px/1.6 system-ui,sans-serif;color:#14284b;background:linear-gradient(160deg,#061a4a,#1565d8) fixed;padding:20px}main{max-width:640px;margin:auto}a.home{color:#fff;font-weight:800;text-decoration:none}
+.card{background:#fff;border-radius:22px;padding:28px;margin:18px 0;box-shadow:0 10px 0 #9fc3ff,0 35px 50px -20px #000a}h1,h2{color:#0a2a6b;line-height:1.2;margin-top:0}
+input{display:block;width:100%;font:inherit;padding:12px;margin:0 0 12px;border:1px solid #c5d8f7;border-radius:10px}.b{display:block;width:100%;text-align:center;font:800 17px system-ui;padding:15px;margin:16px 0;border:0;border-radius:12px;color:#fff;background:linear-gradient(#3d8bff,#1257d6);box-shadow:0 6px 0 #0a3388;text-decoration:none;cursor:pointer}.wa{background:linear-gradient(#25b864,#128c48);box-shadow:0 6px 0 #0b5c2f}small a,small{color:#dbe9ff}li{padding:4px 0}[hidden]{display:none}</style></head><body><main><a class="home" href="index.html">← VIRTUAL-U</a>
+<form class="card" id="f" hidden><h1>Enter your classroom</h1><p>Use the email you gave us and the access code sent to you after payment.</p><input id="em" type="email" placeholder="Email" required><input id="pw" type="password" placeholder="Password (8 or more characters)" minlength="8" required><input id="code" placeholder="Access code (first visit only)" autocomplete="off"><button class="b">Continue</button><p id="msg" role="status"></p></form>
+<div id="rooms"></div><small id="foot"></small></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script>
+<script>
+const $=i=>document.getElementById(i),db=window.CFG&&window.supabase?supabase.createClient(CFG.url,CFG.key):null;
+const el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
+const link=(text,url,cls)=>{const a=el('a',text,'b '+(cls||''));a.href=url;a.target='_blank';a.rel='noopener';return a};
+const join=c=>/^https:/.test(c.community_url||'')?c.community_url:'https://wa.me/2347072090139?text='+encodeURIComponent('Hello, please add me to the '+c.course+' WhatsApp community.');
+function render(list){$('rooms').replaceChildren(...list.map(c=>{const d=el('section','','card'),o=el('ol');d.append(el('h1','Welcome, '+c.student+'!'),el('p','We are glad you are here. This is your course.'),el('h2',c.course+' outline'));c.outline.split('\n').filter(Boolean).forEach(t=>o.append(el('li',t)));d.append(o,/^https:/.test(c.classroom_url||'')?link('Enter My Classroom',c.classroom_url):el('p','Your classroom link will appear here soon.'),link('Join WhatsApp Community',join(c),'wa'));return d}))}
+async function load(){const{data:{session}}=await db.auth.getSession();if(!session){$('f').hidden=false;return}
+const{data,error}=await db.rpc('my_courses');$('f').hidden=!!(data&&data.length);render(data||[]);
+if(error||!data.length)$('msg').textContent='No active course yet. Enter your access code, or contact us on WhatsApp.';
+const out=el('button','Sign out','b');out.onclick=async()=>{await db.auth.signOut();location.reload()};const more=el('a','More student tools');more.href='portal.html';$('foot').replaceChildren(more,out)}
+$('f').onsubmit=async e=>{e.preventDefault();const m=$('msg'),cred={email:$('em').value.trim(),password:$('pw').value},code=$('code').value.trim();m.textContent='Please wait…';
+let r=await db.auth.signInWithPassword(cred);if(r.error&&code)r=await db.auth.signUp(cred);
+if(r.error||!r.data.session){m.textContent=r.error?r.error.message:'Please contact us to activate your account.';return}
+if(code){const{error}=await db.rpc('redeem',{p_code:code});if(error){m.textContent=error.message;return}}m.textContent='';load()};
+if(db)load();else{render([{student:'Sample Student',course:'Video Editing',outline:"Video editing foundations\nCutting and storytelling\nSound and music\nColour correction\nText and motion graphics\nShort videos for social media\nClient projects\nPortfolio showreel",classroom_url:'https://classroom.google.com',community_url:''}]);$('foot').textContent='Preview with sample information. The real page asks for an email and access code.'}
+</script></body></html>
